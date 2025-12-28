@@ -132,99 +132,13 @@ npm start
 
 `http://localhost:4000/api`
 
-### Endpoints
 
-#### 1. Get Video Information
 
-Extracts metadata from a YouTube URL without downloading.
 
-**Request:**
 
-```http
-POST /api/video/info
-Content-Type: application/json
 
-{
-  "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
-}
-```
 
-**Response (Success):**
 
-```json
-{
-  "success": true,
-  "data": {
-    "id": "dQw4w9WgXcQ",
-    "title": "Rick Astley - Never Gonna Give You Up",
-    "duration": 213,
-    "thumbnail": "https://i.ytimg.com/vi/...",
-    "uploader": "Rick Astley",
-    "view_count": 1230000000,
-    "like_count": 12000000
-  }
-}
-```
-
-#### 2. Initiate Download
-
-Starts a video download with specified quality and format.
-
-**Request:**
-
-```http
-POST /api/video/download
-Content-Type: application/json
-
-{
-  "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-  "format": "video",
-  "quality": "720p"
-}
-```
-
-**Parameters:**
-
-- `url` (string, required) - YouTube video URL
-- `format` (string, required) - "video" or "audio"
-- `quality` (string, required) - "360p", "480p", "720p", or "1080p"
-
-**Response:**
-
-```json
-{
-  "success": true,
-  "download_id": "550e8400-e29b-41d4-a716-446655440000",
-  "message": "Download initiated"
-}
-```
-
-#### 3. Check Download Status
-
-Get the current status of a download.
-
-**Request:**
-
-```http
-GET /api/video/status/{download_id}
-```
-
-**Response:**
-
-```json
-{
-  "success": true,
-  "status": {
-    "status": "completed",
-    "file_path": "./downloads/550e8400.mp4",
-    "file_size": 45000000
-  }
-}
-```
-
-#### 4. Download File
-
-Stream the downloaded file to the user's browser.
 
 **Request:**
 
@@ -283,4 +197,4 @@ This tool is designed for personal use only. When using this application, ensure
 
 ---
 
-**Made with ❤️ for YouTube lovers**
+
